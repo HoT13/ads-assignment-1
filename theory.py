@@ -89,14 +89,9 @@ def snippet_complexities() -> dict[str, str]:
 
 
 def big_o_witness() -> tuple[float, int]:
-    """Return (c, n0) proving t_O(n) = a1*n^2 + b1*n + d1 is in O(n^2).
-
-    Requirements:
-      - c > 0 and n0 >= 0 (n0 is an integer)
-      - 0 <= t_O(n) <= c * n^2 for ALL integers n >= n0
-    """
-    # TODO (Commit 2): Return a valid (c, n0) for YOUR personalized t_O(n)
-    return (0, 0)
+  c = float(a1 + b1 + d1)
+  n0 = 1
+  return (c, n0)
 
 
 def big_omega_witness() -> tuple[float, int]:
@@ -111,14 +106,10 @@ def big_omega_witness() -> tuple[float, int]:
 
 
 def big_theta_witness() -> tuple[float, float, int]:
-    """Return (c1, c2, n0) proving t_Theta(n) = a3*n^2 - b3*n + d3 is in Theta(n^2).
-
-    Requirements:
-      - c1 > 0, c2 > 0, and n0 >= 0 (n0 is an integer)
-      - c2 * n^2 <= t_Theta(n) <= c1 * n^2 for ALL integers n >= n0
-    """
-    # TODO (Commit 2): Return a valid (c1, c2, n0) for YOUR personalized t_Theta(n)
-    return (0, 0, 0)
+  c1 = float(a3 + d3)
+  c2 = a3 / 2.0
+  n0 = max(1, (2 * b3 + a3 - 1) // a3)
+  return (c1, c2, n0)
 
 
 def _print_personalized_equations() -> None:

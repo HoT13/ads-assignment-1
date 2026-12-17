@@ -72,3 +72,4 @@ def has_schedule_conflict(slots: list[tuple[int, int]]) -> bool:
             prev_end = end
 
     return False
+

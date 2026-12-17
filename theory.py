@@ -28,6 +28,16 @@ def get_student_params(student_id: str) -> dict[str, int]:
     }
 
 
+def _load_student_params() -> dict[str, int]:
+    """Load student_id from student.json and compute personalized parameters."""
+    student_file = Path(__file__).resolve().parent / "student.json"
+    data = json.loads(student_file.read_text(encoding="utf-8"))
+    student_id = str(data.get("student_id", "")).strip()
+    if not student_id or "REPLACE" in student_id:
+        raise ValueError("Please update student.json with your real student_id first.")
+    return get_student_params(student_id)
+
+
 # ==============================================================================
 # Part 2A: Tight Big-O Classification of Code Snippets (1 Point)
 # ==============================================================================
@@ -71,13 +81,14 @@ def get_student_params(student_id: str) -> dict[str, int]:
 
 
 def snippet_complexities() -> dict[str, str]:
-  return {
-      "snippet_1": "O(n)",
-      "snippet_2": "O(log n)",
-      "snippet_3": "O(n log n)",
-      "snippet_4": "O(n^2)",
-      "snippet_5": "O(n^3)",
-  }
+    """Return a dict mapping 'snippet_1'..'snippet_5' to their tight Big-O class."""
+    return {
+        "snippet_1": "O(n)",
+        "snippet_2": "O(log n)",
+        "snippet_3": "O(n log n)",
+        "snippet_4": "O(n^2)",
+        "snippet_5": "O(n^3)",
+    }
 
 
 # ==============================================================================
@@ -89,27 +100,48 @@ def snippet_complexities() -> dict[str, str]:
 
 
 def big_o_witness() -> tuple[float, int]:
-  c = float(a1 + b1 + d1)
-  n0 = 1
-  return (c, n0)
+    """Return (c, n0) proving t_O(n) = a1*n^2 + b1*n + d1 is in O(n^2).
+
+    Requirements:
+    - c > 0 and n0 >= 0 (n0 is an integer)
+    - 0 <= t_O(n) <= c * n^2 for ALL integers n >= n0
+    """
+    p = _load_student_params()
+    c = float(p["a1"] + p["b1"] + p["d1"])
+    n0 = 1
+    return (c, n0)
 
 
 def big_omega_witness() -> tuple[float, int]:
     """Return (c, n0) proving t_Omega(n) = a2*n^3 - b2*n^2 is in Omega(n^3).
 
     Requirements:
-      - c > 0 and n0 >= 0 (n0 is an integer)
-      - t_Omega(n) >= c * n^3 for ALL integers n >= n0
+    - c > 0 and n0 >= 0 (n0 is an integer)
+    - t_Omega(n) >= c * n^3 for ALL integers n >= n0
     """
-    # TODO (Commit 2): Return a valid (c, n0) for YOUR personalized t_Omega(n)
-    return (0, 0)
+    p = _load_student_params()
+    a2 = p["a2"]
+    b2 = p["b2"]
+    c = a2 / 2.0
+    n0 = max(1, (2 * b2 + a2 - 1) // a2)
+    return (c, n0)
 
 
 def big_theta_witness() -> tuple[float, float, int]:
-  c1 = float(a3 + d3)
-  c2 = a3 / 2.0
-  n0 = max(1, (2 * b3 + a3 - 1) // a3)
-  return (c1, c2, n0)
+    """Return (c1, c2, n0) proving t_Theta(n) = a3*n^2 - b3*n + d3 is in Theta(n^2).
+
+    Requirements:
+    - c1 > 0, c2 > 0, and n0 >= 0 (n0 is an integer)
+    - c2 * n^2 <= t_Theta(n) <= c1 * n^2 for ALL integers n >= n0
+    """
+    p = _load_student_params()
+    a3 = p["a3"]
+    b3 = p["b3"]
+    d3 = p["d3"]
+    c1 = float(a3 + d3)
+    c2 = a3 / 2.0
+    n0 = max(1, (2 * b3 + a3 - 1) // a3)
+    return (c1, c2, n0)
 
 
 def _print_personalized_equations() -> None:
